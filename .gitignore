@@ -9,3 +9,4 @@ data/ocorrencias/download.parquet*
 EspeciesMarinhas.csv
 EspeciesCosteiras.csv
 *.csv.gz
+.tmp/

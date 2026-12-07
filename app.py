@@ -220,6 +220,25 @@ aba_mapa = html.Div([
                     dbc.Button("Enquadrar resultados", id="b-enquadrar", size="sm",
                                className="btn-contorno mt-1 text-nowrap"),
                 ]),
+                html.Div(className="fonte", children=[
+                    html.P([
+                        html.B("Citação sugerida: "),
+                        "MARTINS, Yago de Jesus; SOUSA, Esley Lima de; EYZAGUIRRE, Leonardo Jasiel "
+                        "Luza; MIRANDA, Diego; FERREIRA, Enzo de Jesus; EYZAGUIRRE, Indira A. L. ",
+                        html.I("SiSBr Maretórios: caixa de ferramentas virtual – Sistema de "
+                               "Informação da Biodiversidade Participativo nos Maretórios da costa "
+                               "amazônica do Pará"),
+                        ". Projeto NORTE; Rede Marangatu, Instituto Sarambuí & Instituto "
+                        "Resiliência Inovadora. 2026. DOI: ",
+                        html.A("https://doi.org/10.5281/zenodo.24637358",
+                               href="https://doi.org/10.5281/zenodo.24637358", target="_blank"),
+                        " (",
+                        html.A("https://canva.link/ly4syqg5gvc73hj",
+                               href="https://canva.link/ly4syqg5gvc73hj", target="_blank"),
+                        ")",
+                    ]),
+                    html.P("* Dados validados obtidos do SiBBr."),
+                ]),
             ]),
         ]),
         dbc.Col(md=4, children=[
@@ -319,6 +338,27 @@ aba_contrib = html.Div([
 ])
 
 
+# Áreas clicáveis sobre os @ do Instagram em assets/parceiros.png, em pixels da imagem
+RODAPE_TAMANHO = (4064, 252)
+INSTAGRAM = [
+    ("redemarangatu", (2396, 104, 2741, 154)),
+    ("observatoriodomangue", (2337, 157, 2836, 207)),
+]
+
+
+def link_instagram(usuario, caixa):
+    """Link invisível posicionado em % sobre o @ da imagem; acompanha o redimensionamento."""
+    w, h = RODAPE_TAMANHO
+    x0, y0, x1, y1 = caixa
+    return html.A(
+        href=f"https://www.instagram.com/{usuario}/", target="_blank", rel="noopener noreferrer",
+        className="rodape-link", title=f"@{usuario} no Instagram",
+        **{"aria-label": f"@{usuario} no Instagram (abre em nova aba)"},
+        style={"left": f"{100 * x0 / w:.3f}%", "top": f"{100 * y0 / h:.3f}%",
+               "width": f"{100 * (x1 - x0) / w:.3f}%", "height": f"{100 * (y1 - y0) / h:.3f}%"},
+    )
+
+
 app.layout = html.Div([
     dcc.Store(id="filtros"),
     dcc.Store(id="vista", data={"center": CENTRO_INICIAL, "zoom": ZOOM_INICIAL}),
@@ -351,13 +391,17 @@ app.layout = html.Div([
             ]),
         ], lg=9),
     ])),
-    html.Footer(className="rodape", children=html.Img(
-        src=app.get_asset_url("parceiros.png"),
-        alt="Realizadores, projetos parceiros, organizações parceiras e apoio: Sarambuí, "
-            "Resiliência Inovadora, OSMA, Observatório do Mangue, Fórum de Comunidades "
-            "Tradicionais, Observatório de Territórios Sustentáveis e Saudáveis da Bocaina, "
-            "PPBio, CNPq e Ministério da Ciência, Tecnologia e Inovação · @redemarangatu · "
-            "@observatoriodomangue")),
+    html.Footer(className="rodape", children=html.Div(className="rodape-faixa", children=[
+        html.Img(
+            src=app.get_asset_url("parceiros.png"),
+            alt="Realizadores, projetos parceiros, organizações parceiras e apoio: Sarambuí, "
+                "Resiliência Inovadora, OSMA, Observatório do Mangue, Fórum de Comunidades "
+                "Tradicionais, Observatório de Territórios Sustentáveis e Saudáveis da Bocaina, "
+                "PPBio, CNPq, Ministério da Ciência, Tecnologia e Inovação e Governo Federal · "
+                "@redemarangatu · "
+                "@observatoriodomangue"),
+        *[link_instagram(usuario, caixa) for usuario, caixa in INSTAGRAM],
+    ])),
 ])
 
 
