@@ -4,7 +4,7 @@
 *Information visualization system for socio-biodiversity in Brazilian maretórios (coastal and marine territories)*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.0.0-054163.svg)](../../releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/release-v1.0.1-054163.svg)](../../releases/tag/v1.0.1)
 [![Python](https://img.shields.io/badge/python-3.13-64c5b0.svg)](https://www.python.org/)
 
 [English](#english) · [Português](#português)
@@ -28,7 +28,7 @@ CSV) is converted once into compressed Parquet files (≈195 MB), and
 [DuckDB](https://duckdb.org/) queries them directly without loading them
 into memory. Most queries take 0.03–0.2 s.
 
-| Dataset in v1.0.0 | |
+| Dataset in v1.0.1 | |
 |---|---|
 | Occurrence records | 6,630,720 |
 | In coastal municipalities | 5,181,242 |
@@ -146,8 +146,8 @@ Released under the [MIT License](LICENSE).
 ### Citation
 
 If you use this software, please cite the release you used, for example
-*SiSBr-Maretório v1.0.0*,
-https://github.com/yagodejesus/SiSBr-Maret-rio-Sistema-de-Visualiza-o-de-Informa-o-da-Sociobiodiversidade/releases/tag/v1.0.0.
+*SiSBr-Maretório v1.0.1*,
+https://github.com/yagodejesus/SiSBr-Maret-rio-Sistema-de-Visualiza-o-de-Informa-o-da-Sociobiodiversidade/releases/tag/v1.0.1.
 
 ### Support
 
@@ -173,7 +173,7 @@ Ele roda num computador comum e num container pequeno na nuvem. Os dados brutos
 (≈195 MB), e o [DuckDB](https://duckdb.org/) consulta esses arquivos diretamente,
 sem carregá-los na memória. A maioria das consultas leva de 0,03 a 0,2 s.
 
-| Base na v1.0.0 | |
+| Base na v1.0.1 | |
 |---|---|
 | Registros de ocorrência | 6.630.720 |
 | Em municípios costeiros | 5.181.242 |
@@ -293,8 +293,8 @@ Distribuído sob a [Licença MIT](LICENSE).
 ### Como citar
 
 Se usar este software, cite a versão utilizada, por exemplo
-*SiSBr-Maretório v1.0.0*,
-https://github.com/yagodejesus/SiSBr-Maret-rio-Sistema-de-Visualiza-o-de-Informa-o-da-Sociobiodiversidade/releases/tag/v1.0.0.
+*SiSBr-Maretório v1.0.1*,
+https://github.com/yagodejesus/SiSBr-Maret-rio-Sistema-de-Visualiza-o-de-Informa-o-da-Sociobiodiversidade/releases/tag/v1.0.1.
 
 ### Suporte
 
